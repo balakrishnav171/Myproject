@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Technology & Innovation News</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Future Technology & Innovation News</h1>
+            <p class="subtitle">Curated cutting-edge articles on future technology trends</p>
+        </header>
+
+        <section class="search-section">
+            <input 
+                type="text" 
+                id="searchInput" 
+                class="search-box" 
+                placeholder="Search for technology news..."
+            >
+            <button id="searchBtn" class="search-btn">Search</button>
+        </section>
+
+        <section class="categories-section">
+            <h2>Browse by Category</h2>
+            <div class="categories">
+                <button class="category-btn active" data-category="">All Categories</button>
+                <button class="category-btn" data-category="ai">🤖 AI</button>
+                <button class="category-btn" data-category="robotics">🦾 Robotics</button>
+                <button class="category-btn" data-category="green-tech">🌱 Green Tech</button>
+                <button class="category-btn" data-category="space">🛸 Space</button>
+                <button class="category-btn" data-category="biotech">🧬 Biotech</button>
+                <button class="category-btn" data-category="quantum">⚛️ Quantum</button>
+                <button class="category-btn" data-category="innovation">💡 Innovation</button>
+            </div>
+        </section>
+
+        <section class="loader-section" id="loaderSection" style="display: none;">
+            <div class="loader"></div>
+            <p>Loading articles...</p>
+        </section>
+
+        <section class="articles-section" id="articlesSection" style="display: none;">
+            <h2>Latest Articles</h2>
+            <div class="articles-container" id="articlesContainer">
+                <!-- Articles will be inserted here -->
+            </div>
+        </section>
+
+        <section class="empty-state" id="emptyState" style="display: none;">
+            <p>No articles found. Try a different search or category.</p>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Tech Innovation News | Powered by Azure Functions &amp; NewsAPI</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

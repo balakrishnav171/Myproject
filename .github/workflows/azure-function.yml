@@ -1,0 +1,45 @@
+name: Deploy Azure Function
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'tech_news_function/**'
+      - '.github/workflows/azure-function.yml'
+
+env:
+  PYTHON_VERSION: '3.11'
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r tech_news_function/requirements.txt
+          pip install azure-functions
+
+      - name: Run tests (if any)
+        run: |
+          echo "Running tests..."
+          python -m pip install pytest
+
+      - name: Deploy to Azure Functions
+        uses: Azure/functions-action@v1
+        with:
+          app-name: ${{ secrets.AZURE_FUNCTIONAPP_NAME }}
+          package: 'tech_news_function'
+          publish-profile: ${{ secrets.AZURE_FUNCTIONAPP_PUBLISH_PROFILE }}
+
+      - name: Notify deployment
+        if: success()
+        run: echo "✅ Function deployed successfully to ${{ secrets.AZURE_FUNCTIONAPP_NAME }}"

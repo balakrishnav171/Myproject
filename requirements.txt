@@ -1,0 +1,1 @@
+-r tech_news_function/requirements.txt
